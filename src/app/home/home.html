@@ -1,0 +1,35 @@
+<p>home works!</p>
+{{ ejemplo }}
+<!-- variable de clase -->
+<button (click)="cambiarEjemplo()" [disabled]="deshabilitar">Cambiar ejemplo</button>
+<!-- bindeo de datos es del controlador a la viste, solo dentro del mismo componente -->
+
+<input type="text" [(ngModel)]="ejemplo" />
+<!-- // bindeo bidireccional, de la vista al controlador y viceversa -->
+
+<div>
+  <input type="number" [(ngModel)]="op1" />
+  <input type="number" name="op2" id="op2" [(ngModel)]="op2" />
+</div>
+<button (click)="sumar()">Sumar</button>
+<div
+  [className]="resultadoCss"
+  [ngClass]="{
+    positivo: resultado > 0,
+    negativo: resultado < 0,
+    neutro: resultado === 0,
+    resultado: true
+  }"
+>
+  <!-- ngClass resuelve en 1 sola linea el cambio de clases -->
+  <!-- directiva de atributo, cuando quiero cambiar una clase desde el controlador -->
+  El resultado es: {{ resultado }}
+</div>
+
+<p>*ngFor para recorrer arrays</p>
+<p>*ngIf para condicionar un renderizado, como decidir cuando renderizar un div</p>
+<p>ambas * son directivas estructurales, que modifican el dom</p>
+<div *ngFor="let pokemon of pokemones | async">
+  <h2>{{ pokemon.name }}</h2>
+  <p>{{ pokemon.url }}</p>
+</div>

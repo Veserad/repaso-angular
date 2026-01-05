@@ -1,0 +1,28 @@
+<div>
+    <form action="" [formGroup]="formRegistro" (ngSubmit)="registrarUsuario()">
+        <div>
+            <label for="">NAME</label>
+            <input type="text" formControlName="nombre">
+        </div>
+        <div *ngIf="formRegistro.get('nombre')?.errors && formRegistro.get('nombre')?.dirty">
+            El campo es obligatorio
+        </div>
+        <div>
+            <label for="">LAST NAME</label>
+            <input type="text" formControlName="apellido">
+        </div>
+        <div>
+            <label for="">EMAIL</label>
+            <input type="email" formControlName="email">
+        </div>
+        <div>
+            <label for="">PASSWORD</label>
+            <input type="password" formControlName="contraseña">
+        </div>
+        <div *ngIf="formRegistro.get('contraseña')?.errors && formRegistro.get('contraseña')?.dirty">
+            <p *ngIf="formRegistro.get('contraseña')?.hasError('required')">El campo es OBLIGATORIO</p>
+            <p *ngIf="formRegistro.get('contraseña')?.hasError('minlength')">La contraseña debe tene al menos 8 caracteres</p>
+        </div>
+        <button type="submit" [disabled]="formRegistro.invalid">Registrarse</button>
+    </form>
+</div>

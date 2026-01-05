@@ -1,0 +1,14 @@
+.resultado{
+font-size: 40px;
+font-weight: 700;
+}
+.positivo{
+color: green;
+background-color: lime;
+}
+.negativo{
+color: red;
+background-color: orange;}
+.neutro{
+color: blueviolet;
+background-color: violet;}
